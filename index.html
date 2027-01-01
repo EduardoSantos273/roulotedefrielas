@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1d2b2a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Roulote</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <nav class="tabs">
+            <button data-act="go" data-screen="main">Novo pedido</button>
+            <button data-act="go" data-screen="orders">Pedidos <span id="badge" class="badge"></span></button>
+            <button data-act="go" data-screen="menu">Produtos</button>
+        </nav>
+        <button id="undoButton" class="undo" data-act="undo">↶ Retroceder</button>
+    </header>
+
+    <!-- NOVO PEDIDO -->
+    <main id="main" class="screen main-screen">
+        <section class="left">
+            <div id="types" class="types"></div>
+            <div id="versions" class="versions"></div>
+            <h2>Bebidas e outros</h2>
+            <div id="others" class="others"></div>
+        </section>
+        <section class="ticket">
+            <div id="editBanner" class="edit-banner" hidden></div>
+            <input type="text" id="clientName" placeholder="Nome do cliente (opcional)" aria-label="Nome do cliente" autocomplete="off" maxlength="40">
+            <ul id="orderList" class="lines"></ul>
+            <div id="ticketFoot" class="ticket-foot"></div>
+        </section>
+    </main>
+
+    <!-- PEDIDOS -->
+    <main id="orders" class="screen" hidden></main>
+
+    <!-- DIVIDIR CONTA -->
+    <main id="split" class="screen split-screen" hidden></main>
+
+    <!-- PRODUTOS -->
+    <main id="menu" class="screen" hidden></main>
+
+    <!-- JANELAS (personalizar / receber) -->
+    <div id="overlay" class="overlay" hidden><div id="sheet" class="sheet" role="dialog" aria-modal="true"></div></div>
+
+    <div id="toast" class="toast" role="status"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
